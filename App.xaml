@@ -1,0 +1,11 @@
+﻿<Application x:Class="EyeSave.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:EyeSave"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#B175EE"/>
+        </Style>
+    </Application.Resources>
+</Application>

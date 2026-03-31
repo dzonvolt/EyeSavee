@@ -1,0 +1,82 @@
+﻿<Page x:Class="EyeSave.AgentListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:EyeSave"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AgentListPage" FontSize="18" FontFamily="Century Gothic" IsVisibleChanged="Page_IsVisibleChanged">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBox Name="SearchTB" Width="200" Height="30" Margin="10,0,10,0" TextChanged="SearchTB_TextChanged"/>
+            <ComboBox Name="SortCB" Width="200" Height="30" Margin="0,0,10,0" SelectionChanged="SortCB_SelectionChanged">
+                <ComboBoxItem Content="Без сортировки"/>
+                <ComboBoxItem Content="По возрастанию Имени"/>
+                <ComboBoxItem Content="По убыванию Имени"/>
+                <ComboBoxItem Content="По возрастанию Скидки"/>
+                <ComboBoxItem Content="По убыванию Скидки"/>
+                <ComboBoxItem Content="По возрастанию Приоритета"/>
+                <ComboBoxItem Content="По убыванию Приоритета"/>
+            </ComboBox>
+            <ComboBox Name="FilterCB" Width="200" Height="30" Margin="0,0,10,0" SelectionChanged="FilterCB_SelectionChanged"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button Name="EditpriorBTN" Content="Изменить приоритет" Click="EditpriorBTN_Click" Visibility="Hidden" Margin="0,0,10,0"/>
+            <Button Name="AddAgentBtn" Content="Добавить агента"  Click="AddAgentBtn_Click" Margin="0,0,20,0"/>
+        </StackPanel>
+
+        <ListView Name="AgentListView" Grid.Row="1" HorizontalContentAlignment="Stretch" SelectionChanged="AgentListView_SelectionChanged">
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Редактировать" Name="MenuEdit" Click="MenuEdit_Click"></MenuItem>
+                </ContextMenu>
+            </ListView.ContextMenu>
+            <ListView.ItemTemplate>
+                <DataTemplate><Border BorderThickness="1" BorderBrush="Gray">
+                    <Grid Background="{Binding Background}">
+                        
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Image Grid.Column="0" Source="{Binding ImagePath, TargetNullValue=/res/picture.png}"/>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="15,0,0,0">
+                                <TextBlock Text="{Binding TypeAndName}"/>
+                                <TextBlock Text="{Binding SalesCount, StringFormat={}{0} продаж за год}"/>
+                                <TextBlock Text="{Binding Phone}"/>
+                                <TextBlock Text="{Binding Priority, StringFormat=Приоритет: {0}}"/>
+
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Text="{Binding Discount, StringFormat={}{0}%}" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="30" Margin="0,0,20,0"/>
+
+                        </Grid></Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,20,0">
+            <Button Name="PrevPageBTN" Content="&lt;" Width="20" Height="20" Click="PrevPageBTN_Click"/>
+            <ListBox x:Name="Pages" SelectionChanged="Pages_SelectionChanged">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+            <Button Name="NextPageBTN" Content="&gt;" Width="20" Height="20" Click="NextPageBTN_Click"/>
+        </StackPanel>
+
+    </Grid>
+</Page>

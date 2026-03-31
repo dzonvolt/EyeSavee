@@ -1,0 +1,19 @@
+﻿<Page x:Class="EyeSave.PriorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:EyeSave"
+      mc:Ignorable="d" 
+      d:DesignHeight="200" d:DesignWidth="300"
+      Title="PriorPage" FontFamily="Century Gothic">
+
+    <Grid>
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="Приоритет" Name="InfoTB"/>
+            <TextBox Name="PriorityTB" Width="100" Height="25" Margin="10"/>
+            <Button Name="SaveButton" Content="Сохранить" Click="SaveButton_Click" Width="100" Height="35"/>
+    </StackPanel>
+        
+    </Grid>
+</Page>
